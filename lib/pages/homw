@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+import 'dart:async';
+
+class ExerciseDetailsPage extends StatelessWidget {
+  final String category;
+
+  ExerciseDetailsPage({super.key, required this.category});
+
+  final Map<String, List<String>> exercisesByCategory = {
+    "Bodyweight\nExercises": [
+      "Push-Ups",
+      "Squats",
+      "Lunges",
+      "Plank",
+      "Burpees"
+    ],
+    "Pilates": [
+      "Roll Up",
+      "Single-Leg Stretch",
+      "Leg Circles",
+      "Pilates Teaser",
+      "The Saw"
+    ],
+    "Cardio \nWorkouts": [
+      "Jumping Jacks",
+      "High Knees",
+      "Mountain Climbers",
+      "Flying Kicks",
+      "Skaters"
+    ],
+    "HIIT": [
+      "Sprint Intervals",
+      "Jump Squats",
+      "Bicycle Crunches",
+      "Push-Up Jumps",
+      "Lateral Jumps"
+    ],
+    "Stretching & \nFlexibility": [
+      "Hamstring Stretch",
+      "Quad Stretch",
+      "Cobra Pose",
+      "Child's Pose",
+      "Butterfly Stretch"
+    ],
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final exercises = exercisesByCategory[category] ?? ["No exercises found"];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          category.replaceAll("\n", " "),
+          style: const TextStyle(fontSize: 18),
+        ),
+        backgroundColor: Colors.black87,
+        centerTitle: true,
+      ),
+      body: Container(
+        color: const Color.fromARGB(255, 53, 88, 93),
+        child: ListView.builder(
+          itemCount: exercises.length,
+          itemBuilder: (context, index) {
+            final exercise = exercises[index];
+            return Card(
+              color: Colors.black54,
+              margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              child: ListTile(
+                title: Text(
+                  exercise,
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.timer, color: Colors.white),
+                      onPressed: () => _startExerciseTimer(context),
+                    ),
+                    const Icon(Icons.arrow_forward_ios, color: Colors.white),
+                  ],
+                ),
+                onTap: () {},
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _startExerciseTimer(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        Timer? timer;
+        int secondsLeft = 120;
+
+        void startTimer() {
+          timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+            secondsLeft--;
+            if (secondsLeft == 0) {
+              timer.cancel();
+              Navigator.pop(context);
+              _showCompletionDialog(context, completed: true);
+            }
+          });
+        }
+
+        void cancelTimer() {
+          if (timer != null) timer!.cancel();
+          Navigator.pop(context);
+          _showCompletionDialog(context, completed: false);
+        }
+
+        startTimer();
+
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text("Timer"),
+              content: Text("Time left: ${secondsLeft}s"),
+              actions: [
+                TextButton(
+                  onPressed: cancelTimer,
+                  child: const Text("Cancel"),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  void _showCompletionDialog(BuildContext context, {required bool completed}) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Exercise Status"),
+          content: Text(
+            completed ? "Exercise Completed!" : "Exercise Not Completed!",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "420174034970",
+    "project_id": "workout-44701",
+    "storage_bucket": "workout-44701.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420174034970:android:849ae650f507f76d9479a3",
+        "android_client_info": {
+          "package_name": "com.example.workout"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_1n_ZeOxJgLRjXEfZ44aUUgxtxiniXJ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
